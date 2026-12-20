@@ -1,0 +1,25 @@
+source_row,application_id,valid,issues
+2,APPLICATION-0001,NO,submitted_date: must be a valid ISO 8601 date/time
+3,APPLICATION-0002,NO,submitted_date: must be a valid ISO 8601 date/time
+4,APPLICATION-0003,NO,submitted_date: must be a valid ISO 8601 date/time
+5,APPLICATION-0004,NO,submitted_date: must be a valid ISO 8601 date/time
+6,APPLICATION-0005,NO,submitted_date: must be a valid ISO 8601 date/time
+7,APPLICATION-0006,NO,submitted_date: must be a valid ISO 8601 date/time
+8,APPLICATION-0007,NO,submitted_date: must be a valid ISO 8601 date/time
+9,APPLICATION-0008,NO,submitted_date: must be a valid ISO 8601 date/time
+10,APPLICATION-0009,NO,submitted_date: must be a valid ISO 8601 date/time
+11,APPLICATION-0010,NO,submitted_date: must be a valid ISO 8601 date/time
+12,APPLICATION-0011,NO,submitted_date: must be a valid ISO 8601 date/time
+13,APPLICATION-0012,NO,submitted_date: must be a valid ISO 8601 date/time
+14,APPLICATION-0013,NO,submitted_date: must be a valid ISO 8601 date/time
+15,APPLICATION-0014,NO,submitted_date: must be a valid ISO 8601 date/time
+16,APPLICATION-0015,NO,submitted_date: must be a valid ISO 8601 date/time
+17,APPLICATION-0016,NO,submitted_date: must be a valid ISO 8601 date/time
+18,APPLICATION-0017,NO,submitted_date: must be a valid ISO 8601 date/time
+19,APPLICATION-0018,NO,submitted_date: must be a valid ISO 8601 date/time
+20,APPLICATION-0019,NO,submitted_date: must be a valid ISO 8601 date/time
+21,APPLICATION-0020,NO,submitted_date: must be a valid ISO 8601 date/time
+22,APPLICATION-0021,NO,submitted_date: must be a valid ISO 8601 date/time
+23,APPLICATION-0022,NO,submitted_date: must be a valid ISO 8601 date/time
+24,APPLICATION-0023,NO,submitted_date: must be a valid ISO 8601 date/time
+25,APPLICATION-0024,NO,submitted_date: must be a valid ISO 8601 date/time

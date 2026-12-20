@@ -1,0 +1,6 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal: valid synthetic application submitted by candidate,Valid record passes; submission allowed and creates pending.,PASS — no validation errors; transition returned allowed=True and pending.,PASS,evidence/unit-test-run.txt — test_t01_normal_candidate_submission
+T02,Missing input: application_id is empty,Reject record with required-field error.,PASS — application_id required-field error returned.,PASS,evidence/unit-test-run.txt — test_t02_missing_application_id
+T03,Constraint: viewer attempts pending → open,Deny transition; state remains pending.,PASS — allowed=False; state remained pending.,PASS,evidence/unit-test-run.txt — test_t03_viewer_cannot_start_review
+T04,Source-data audit: submitted_date values,Flag non-ISO placeholders without modifying source.,PASS — 24 records audited; all 24 date values flagged; source retained unchanged.,PASS,evidence/dataset-audit-run.txt; dataset-audit.csv
+T05,Terminal constraint: recruiter attempts to reopen closed application,Deny transition; state remains closed.,PASS — allowed=False; state remained closed.,PASS,evidence/unit-test-run.txt — test_t05_closed_is_terminal

@@ -1,0 +1,8 @@
+requirement_id,source,requirement,evidence_artifact,coverage
+R-01,Task brief / learning guide,Map candidate and recruiter states with transition permissions.,candidate-workflow.drawio/png; transition-permissions.csv; assumptions-register.csv,Addressed using documented assumptions.
+R-02,Task brief / learning guide,Use practice-data.csv and five named fields.,input/practice-data.csv; application-schema.csv,All five fields retained.
+R-03,Learning guide,Preserve original input and record assumptions before changes.,input/; assumptions-register.csv,Source files retained unchanged.
+R-04,Task brief,Deliver workflow and schema.,design/; output/workflow-and-schema.pdf,Both present.
+R-05,Task brief / checklist,"At least three validation cases with expected, observed and evidence.",validation/validation-results.csv; validation/evidence/,Five cases provided.
+R-06,Task brief / checklist,"Document tools, steps, assumptions, limitations and reproducibility.",README.md; docs/,Reproduction commands included.
+R-07,Working conditions,Use synthetic/licensed inputs; no real accounts or production systems.,input/; validation fixtures,Only fictional supplied data and synthetic test fixture used.
