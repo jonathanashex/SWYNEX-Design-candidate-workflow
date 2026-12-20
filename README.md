@@ -79,5 +79,3 @@ The audit writes a row-level CSV and does not modify the supplied input.
 - [x] Test logs and dataset audit included.
 - [x] Reproduction commands documented.
 - [x] Synthetic data only; no credentials or production access.
-
-Before submitting, open the `.drawio` file in diagrams.net and inspect the rendering. Review the PDF and CSVs, then share the ZIP or repository link requested by the internship coordinator.
