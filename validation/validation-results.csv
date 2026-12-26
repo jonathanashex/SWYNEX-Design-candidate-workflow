@@ -1,0 +1,14 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Requester submits a valid application,Allowed; initial status pending.,PASS — unit test passed; transition returned pending.,PASS,evidence/unit-test-run.txt — test_t01_requester_submission_creates_pending
+T02,Missing application_id,Required-field validation error.,PASS — missing identifier flagged.,PASS,evidence/unit-test-run.txt — test_t02_missing_application_id_is_rejected
+T03,Recruiter starts review,pending → open allowed.,PASS — Recruiter transition allowed.,PASS,evidence/unit-test-run.txt — test_t03_recruiter_starts_review
+T04,Viewer attempts to start review,Denied; state remains pending.,PASS — Viewer transition denied.,PASS,evidence/unit-test-run.txt — test_t04_viewer_cannot_start_review
+T05,Agent writes progress note,Allowed only when assigned and application active.,PASS — assigned active allowed; unassigned/closed denied.,PASS,evidence/unit-test-run.txt — test_t05_agent_can_add_note_only_to_assigned_active_record
+T06,Agent attempts lifecycle transition,Denied; state unchanged.,PASS — Agent status transition denied.,PASS,evidence/unit-test-run.txt — test_t06_agent_cannot_change_lifecycle_status
+T07,Recruiter closes with reason,open → closed allowed.,PASS — transition allowed with closure reason.,PASS,evidence/unit-test-run.txt — test_t07_recruiter_closes_with_reason
+T08,Recruiter closes without reason,Denied; state remains open.,PASS — mandatory reason enforced.,PASS,evidence/unit-test-run.txt — test_t08_recruiter_cannot_close_without_reason
+T09,Owner reopens closed application with reason,closed → open allowed.,PASS — Owner transition allowed.,PASS,evidence/unit-test-run.txt — test_t09_owner_can_reopen_closed_with_reason
+T10,Recruiter attempts reopening,Denied; state remains closed.,PASS — Owner-only restriction enforced.,PASS,evidence/unit-test-run.txt — test_t10_recruiter_cannot_reopen_closed
+T11,Owner attempts reopening without reason,Denied; state remains closed.,PASS — mandatory reason enforced.,PASS,evidence/unit-test-run.txt — test_t11_owner_cannot_reopen_without_reason
+T12,Requester attempts recruiter status change,Denied; state remains pending.,PASS — Requester transition denied.,PASS,evidence/unit-test-run.txt — test_t12_requester_cannot_change_status
+T13,Source data contains placeholder submitted_date,Flag all non-ISO values without changing source.,PASS — 24 of 24 dates flagged; source unchanged.,PASS,evidence/dataset-audit-run.txt; dataset-audit.csv

@@ -1,0 +1,17 @@
+id,topic,assumption,rationale,status
+A-01,Candidate identity,Candidate is represented by a user account with the Requester role.,Requester creates requests and tracks status; Candidate is the task's actor label.,Proposed; validate if clarified.
+A-02,Source role mapping,"The source `role` field is interpreted as the principal's role category: owner, agent or requester.",These values align with the advisor's suggested roles.,Proposed interpretation; source rows have no user IDs.
+A-03,Reviewer role mapping,The source `reviewer_role` field is interpreted as the reviewer account category: recruiter or viewer.,These values align with the advisor's suggested roles.,Proposed interpretation.
+A-04,Initial state,A validly submitted application is created in pending.,Pending is the supplied initial/waiting status.,Proposed rule.
+A-05,Pending,Submitted and awaiting review or assignment.,"Conservative, intuitive lifecycle meaning.",Proposed rule.
+A-06,Open,Accepted for active review/processing.,"Conservative, intuitive lifecycle meaning.",Proposed rule.
+A-07,Closed,Resolved terminal state unless Owner reopens it with a reason.,Advisor permits reopening if justified.,Proposed rule.
+A-08,Agent authority,Agent may add progress notes only to assigned applications; Agent cannot change lifecycle status or make recruitment decisions.,Separates operational progress from Recruiter decision authority.,Proposed least-privilege rule.
+A-09,Recruiter authority,Assigned Recruiter may move pending→open and pending/open→closed.,Recruiter reviews candidate information and manages recruitment decisions.,Proposed rule.
+A-10,Owner override,Owner may administer users/roles/assignments and reopen closed→open with a mandatory reason.,Owner has overall administrative control; reopening is justified and audited.,Proposed rule.
+A-11,Reopening,Reopening creates a new status-history event; old history is never overwritten.,Auditability and accountability.,Design requirement.
+A-12,Closure reason,"Closure reason is stored separately from status (completed, not_selected, withdrawn, duplicate, ineligible, other).",Avoids expanding the three-state lifecycle.,Proposed controlled vocabulary.
+A-13,Data model,"Use normalized relational tables for accounts, roles, permissions, applications, history, notes and document metadata.",Advisor recommends ERD and data dictionary.,Proposed logical relational model.
+A-14,Document storage,Database stores metadata and opaque storage key; binary content lives in protected file/object storage.,Avoids storing large binary files directly in relational tables.,Proposed architecture; provider TBD.
+A-15,Date handling,submitted_date must be ISO 8601; preserve and flag placeholders in source CSV.,Dictionary defines ISO date/time but all sample values are placeholders.,Data quality issue; do not silently repair.
+A-16,Source limitations,The sample CSV has no user IDs or foreign keys; do not import it into the proposed schema as live relational data.,No defensible account/application relationship can be inferred.,Documented limitation.

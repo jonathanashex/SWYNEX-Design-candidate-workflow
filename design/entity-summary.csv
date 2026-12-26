@@ -1,0 +1,10 @@
+entity,purpose,primary_key,foreign_keys,relationships
+users,Account identity for candidates and staff,id,—,1:M applications as requester; 1:M assignments; M:N roles
+roles,"Owner, Agent, Requester, Recruiter and Viewer catalogue",id,—,M:N users; M:N permissions
+permissions,Atomic system capabilities,id,—,M:N roles
+user_roles,Role grants to user accounts,"(user_id, role_id)",users.id; roles.id; assigned_by_user_id → users.id,Associative entity
+role_permissions,Permissions granted to roles,"(role_id, permission_id)",roles.id; permissions.id,Associative entity
+applications,Candidate application and current lifecycle state,id,"requester_id, created_by_user_id, assigned_agent_id, assigned_recruiter_id → users.id","1:M status history, notes and documents"
+application_status_history,Append-only audit trail of state changes,id,application_id → applications.id; changed_by_user_id → users.id,M:1 application; M:1 actor
+application_notes,Progress and review notes with visibility,id,application_id → applications.id; author_user_id → users.id,M:1 application; M:1 author
+application_documents,Metadata for protected uploaded files,id,application_id → applications.id; uploaded_by_user_id → users.id,M:1 application; file bytes external

@@ -1,0 +1,7 @@
+records: 24
+headers_match: True
+distinct_application_ids: 24
+valid_records: 0
+invalid_records: 24
+date_issue_count: 24
+Original input was not modified.

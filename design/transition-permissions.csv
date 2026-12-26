@@ -1,0 +1,15 @@
+transition_id,from_state,action,actor,to_state,decision,rule
+TR-01,not_created,submit_application,requester,pending,ALLOW,Candidate submits; validation must pass.
+TR-02,pending,start_review,recruiter,open,ALLOW,Recruiter assigned to application or authorized in review scope.
+TR-03,pending,close_application,recruiter,closed,ALLOW,Recruiter closes with mandatory closure reason.
+TR-04,open,close_application,recruiter,closed,ALLOW,Recruiter closes with mandatory closure reason.
+TR-05,closed,reopen_application,owner,open,ALLOW,Owner only; reopening reason mandatory; append history event.
+TR-06,pending,start_review,agent,pending,DENY,Agent records progress only; cannot make recruitment decision.
+TR-07,open,close_application,agent,open,DENY,Agent cannot close or make final recruitment decision.
+TR-08,pending,start_review,viewer,pending,DENY,Viewer is read-only.
+TR-09,open,close_application,viewer,open,DENY,Viewer is read-only.
+TR-10,pending,start_review,requester,pending,DENY,Requester cannot alter recruiter-controlled lifecycle.
+TR-11,closed,reopen_application,recruiter,closed,DENY,Reopening reserved for Owner in this proposed policy.
+TR-12,closed,reopen_application,agent,closed,DENY,Agent cannot reopen.
+TR-13,closed,reopen_application,viewer,closed,DENY,Viewer is read-only.
+TR-14,closed,reopen_application,requester,closed,DENY,Requester cannot reopen.

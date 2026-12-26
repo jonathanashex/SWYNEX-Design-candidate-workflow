@@ -1,0 +1,9 @@
+requirement_id,source,requirement,evidence_artifact,coverage
+R-01,Task brief + advisor email,"Candidate workflow with roles, decision points and state transitions.",design/candidate-workflow.drawio; design/transition-permissions.csv,Addressed
+R-02,Advisor email,ER diagram with entities and relationships.,design/entity-relationship-diagram.drawio; output/entity-relationship-diagram.pdf,Addressed
+R-03,Advisor email,"Data dictionary with attributes, types, PKs, FKs and relationships.",design/data-dictionary.csv; design/entity-summary.csv,Addressed
+R-04,Advisor email,"Define Owner, Agent, Requester, Recruiter and Viewer responsibilities.",design/role-permissions.csv; design/assumptions-register.csv,Addressed with documented proposed policy
+R-05,Advisor email,Pending → Open → Closed; reopening may be justified.,design/transition-permissions.csv; workflow diagram,Addressed; Owner-only reopening assumption
+R-06,Task brief/checklist,Validation scenarios with expected and observed outcomes and evidence.,tests/; validation/validation-results.csv; validation/evidence/,Addressed
+R-07,Task data dictionary,Preserve and inspect the supplied practice dataset.,input/practice-data.csv; validation/dataset-audit.csv,Addressed; all sample dates flagged
+R-08,Advisor email,"Document assumptions, decisions, validation and limitations.",design/assumptions-register.csv; docs/; README.md,Addressed

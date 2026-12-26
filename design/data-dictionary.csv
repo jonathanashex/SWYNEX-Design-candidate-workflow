@@ -1,0 +1,55 @@
+table_name,column_name,data_type,key,nullable,constraints_or_rules,description
+users,id,BIGINT,PK,No,Generated identity,One user may hold multiple roles and participate in many applications.
+users,full_name,VARCHAR(150),—,No,Non-empty,Display name.
+users,email,VARCHAR(254),UNIQUE,No,Valid email; unique case-insensitively,Login/contact identity.
+users,password_hash,VARCHAR(255),—,No,Never store plaintext password,Password hash only.
+users,is_active,BOOLEAN,—,No,Default TRUE,Inactive users cannot authenticate or act.
+users,created_at,TIMESTAMP,—,No,Default current timestamp,Creation audit.
+users,updated_at,TIMESTAMP,—,No,Managed timestamp,Last update.
+roles,id,SMALLINT,PK,No,Generated identity,Role catalogue.
+roles,code,VARCHAR(30),UNIQUE,No,"owner, agent, requester, recruiter, viewer",Stable authorization key.
+roles,name,VARCHAR(80),—,No,Required,Human-readable role name.
+roles,description,VARCHAR(255),—,Yes,Optional,Role purpose.
+permissions,id,SMALLINT,PK,No,Generated identity,Permission catalogue.
+permissions,code,VARCHAR(60),UNIQUE,No,Stable snake_case code,Atomic capability.
+permissions,description,VARCHAR(255),—,No,Required,Capability description.
+user_roles,user_id,BIGINT,"PK, FK → users.id",No,Composite PK with role_id,Assigns roles to accounts.
+user_roles,role_id,SMALLINT,"PK, FK → roles.id",No,Composite PK with user_id,Many-to-many user-role link.
+user_roles,assigned_by_user_id,BIGINT,FK → users.id,Yes,Owner/admin actor,Who granted the role; null for initial seed.
+user_roles,assigned_at,TIMESTAMP,—,No,Default current timestamp,Role assignment audit.
+role_permissions,role_id,SMALLINT,"PK, FK → roles.id",No,Composite PK with permission_id,Role-permission mapping.
+role_permissions,permission_id,SMALLINT,"PK, FK → permissions.id",No,Composite PK with role_id,Permission granted to role.
+applications,id,BIGINT,PK,No,Generated identity,Application record.
+applications,application_number,VARCHAR(40),UNIQUE,No,Generated human-readable reference,Public/reference identifier; do not expose internal numeric ID.
+applications,requester_id,BIGINT,FK → users.id,No,Must have Requester role,Candidate/requester who owns the application.
+applications,created_by_user_id,BIGINT,FK → users.id,No,Requester or authorized Owner/Agent acting on behalf,Actor who created the record.
+applications,assigned_agent_id,BIGINT,FK → users.id,Yes,Must have Agent role,Agent responsible for assigned-record progress.
+applications,assigned_recruiter_id,BIGINT,FK → users.id,Yes,Must have Recruiter role,Recruiter responsible for review.
+applications,status,VARCHAR(20),—,No,"CHECK: pending, open, closed; default pending",Current lifecycle state.
+applications,submitted_at,TIMESTAMP,—,No,Set on successful submission,Submission time in UTC.
+applications,closed_at,TIMESTAMP,—,Yes,Required when status=closed; null otherwise,Closure timestamp.
+applications,closure_reason,VARCHAR(40),—,Yes,Required when status=closed,"completed, not_selected, withdrawn, duplicate, ineligible, other."
+applications,created_at,TIMESTAMP,—,No,Default current timestamp,Creation audit.
+applications,updated_at,TIMESTAMP,—,No,Managed timestamp,Last update.
+application_status_history,id,BIGINT,PK,No,Generated identity,Immutable lifecycle event.
+application_status_history,application_id,BIGINT,FK → applications.id,No,Indexed,Application whose state changed.
+application_status_history,from_status,VARCHAR(20),—,Yes,Null only for initial submission,Previous state.
+application_status_history,to_status,VARCHAR(20),—,No,"pending, open or closed",New state.
+application_status_history,changed_by_user_id,BIGINT,FK → users.id,No,Actor must be authorized,User who performed transition.
+application_status_history,reason,VARCHAR(500),—,Yes,Mandatory for closure and reopening,Business explanation.
+application_status_history,changed_at,TIMESTAMP,—,No,Default current timestamp,Event time in UTC.
+application_notes,id,BIGINT,PK,No,Generated identity,Progress/review note.
+application_notes,application_id,BIGINT,FK → applications.id,No,Indexed,Related application.
+application_notes,author_user_id,BIGINT,FK → users.id,No,Requester only on own application for requester-visible clarification; staff only within authorized scope,Note author.
+application_notes,note_type,VARCHAR(20),—,No,"progress, review, admin",Classifies note.
+application_notes,visibility,VARCHAR(20),—,No,internal or requester_visible,Controls who can read the note.
+application_notes,body,TEXT,—,No,Non-empty; length limit enforced in service,Note content.
+application_notes,created_at,TIMESTAMP,—,No,Default current timestamp,Creation time.
+application_documents,id,BIGINT,PK,No,Generated identity,Uploaded file metadata.
+application_documents,application_id,BIGINT,FK → applications.id,No,Indexed,Related application.
+application_documents,uploaded_by_user_id,BIGINT,FK → users.id,No,Requester or authorized staff,Uploader.
+application_documents,original_filename,VARCHAR(255),—,No,Sanitize for display,Client-supplied filename.
+application_documents,storage_key,VARCHAR(512),UNIQUE,No,Opaque storage key; not a public URL,Pointer to protected file storage.
+application_documents,mime_type,VARCHAR(120),—,No,Server-detected allowlist,Validated media type.
+application_documents,size_bytes,BIGINT,—,No,CHECK > 0 and configured max,File size.
+application_documents,uploaded_at,TIMESTAMP,—,No,Default current timestamp,Upload time.

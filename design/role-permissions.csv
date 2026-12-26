@@ -1,0 +1,14 @@
+capability,owner,agent,requester_candidate,recruiter,viewer,policy_notes
+Manage users and platform settings,Yes,No,No,No,No,Owner only
+Assign/revoke roles,Yes,No,No,No,No,Owner only; every change audited
+Submit application,On behalf only,No,Yes,No,No,Requester submits; Owner may create on behalf under controlled process
+View all applications,Yes,Assigned only,Own only,Recruitment scope,Configured scope,Least-privilege scope
+Assign Agent / Recruiter,Yes,No,No,May assign Agent within scope,No,Owner/authorized Recruiter
+Add progress note,Yes,Assigned records,Own clarification only,Assigned review,No,Agent note must be scoped to assigned application
+Make recruitment review decision,Yes,No,No,Yes,No,Recruiter owns recruitment decision
+pending → open,Yes,No,No,Yes,No,Owner override or assigned Recruiter
+pending/open → closed,Yes,No,No,Yes,No,Closure reason mandatory
+closed → open,Yes,No,No,No,No,Owner only; reopening reason mandatory
+Read permitted records,Yes,Assigned only,Own only,Review scope,Yes,Viewer read-only; scope configured by Owner
+Upload supporting document,Yes,Assigned if authorized,Own application,Assigned application,No,File type/size checks; protected storage
+Delete application/history,Restricted administrative retention process,No,No,No,No,No hard deletion in ordinary workflow; retention policy TBD

@@ -1,0 +1,18 @@
+test_t01_requester_submission_creates_pending (test_workflow.CandidateWorkflowTests.test_t01_requester_submission_creates_pending) ... ok
+test_t02_missing_application_id_is_rejected (test_workflow.CandidateWorkflowTests.test_t02_missing_application_id_is_rejected) ... ok
+test_t03_recruiter_starts_review (test_workflow.CandidateWorkflowTests.test_t03_recruiter_starts_review) ... ok
+test_t04_viewer_cannot_start_review (test_workflow.CandidateWorkflowTests.test_t04_viewer_cannot_start_review) ... ok
+test_t05_agent_can_add_note_only_to_assigned_active_record (test_workflow.CandidateWorkflowTests.test_t05_agent_can_add_note_only_to_assigned_active_record) ... ok
+test_t06_agent_cannot_change_lifecycle_status (test_workflow.CandidateWorkflowTests.test_t06_agent_cannot_change_lifecycle_status) ... ok
+test_t07_recruiter_closes_with_reason (test_workflow.CandidateWorkflowTests.test_t07_recruiter_closes_with_reason) ... ok
+test_t08_recruiter_cannot_close_without_reason (test_workflow.CandidateWorkflowTests.test_t08_recruiter_cannot_close_without_reason) ... ok
+test_t09_owner_can_reopen_closed_with_reason (test_workflow.CandidateWorkflowTests.test_t09_owner_can_reopen_closed_with_reason) ... ok
+test_t10_recruiter_cannot_reopen_closed (test_workflow.CandidateWorkflowTests.test_t10_recruiter_cannot_reopen_closed) ... ok
+test_t11_owner_cannot_reopen_without_reason (test_workflow.CandidateWorkflowTests.test_t11_owner_cannot_reopen_without_reason) ... ok
+test_t12_requester_cannot_change_status (test_workflow.CandidateWorkflowTests.test_t12_requester_cannot_change_status) ... ok
+test_t13_placeholder_date_is_invalid (test_workflow.CandidateWorkflowTests.test_t13_placeholder_date_is_invalid) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.000s
+
+OK
