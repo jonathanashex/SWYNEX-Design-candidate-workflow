@@ -1,6 +1,0 @@
-field_name,logical_type,required,constraints,valid_example,notes
-application_id,string,Yes,Required; unique; preserve as text,APPLICATION-0001,Synthetic identifier.
-role,string / enum-like,Yes,"Observed values: owner, agent, requester",owner,Business meaning undefined; not an authorization role.
-status,string / enum,Yes,"Observed values: pending, open, closed",pending,Lifecycle status; definitions are proposed assumptions.
-submitted_date,ISO 8601 datetime,Yes,Must parse as valid ISO 8601 date/time,2026-12-20T10:30:00Z,Dictionary says ISO date/time; sample values are placeholders.
-reviewer_role,string / enum,Yes,"Observed values: recruiter, viewer",recruiter,Reviewer category; viewer is read-only under proposed policy.
